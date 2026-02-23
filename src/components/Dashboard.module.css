@@ -1,0 +1,261 @@
+.container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header h1 {
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.header p {
+    color: var(--text-muted);
+}
+
+.headerActions {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.tabs {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
+}
+
+.tab {
+    padding: 0.75rem 0;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.2s;
+}
+
+.tab.active {
+    color: var(--primary);
+}
+
+.tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+}
+
+.content {
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 2rem;
+}
+
+.metricsGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 1.25rem;
+}
+
+.cardHeader {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.cardValue {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin-bottom: 1rem;
+}
+
+.number {
+    font-size: 2.5rem;
+    font-weight: 800;
+}
+
+.unit {
+    color: var(--text-muted);
+}
+
+.progress {
+    height: 4px;
+    background: var(--surface-lifted);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.progressBar {
+    height: 100%;
+    background: var(--primary);
+}
+
+.sidePanel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.fitSelector span {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.fitOptions {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.5rem;
+}
+
+.fitBtn {
+    padding: 0.5rem;
+    background: var(--surface-lifted);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    border-radius: 0.5rem;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.fitBtn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: white;
+}
+
+.brandList {
+    margin-top: 1rem;
+}
+
+.brandRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--border);
+}
+
+.brandName {
+    font-weight: 600;
+}
+
+.tag {
+    background: var(--surface-lifted);
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    font-size: 0.8rem;
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.muted {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+/* Virtual Try-On */
+.tryOnView {
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 2rem;
+}
+
+.avatarWorkspace {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+}
+
+.avatarHeader {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    z-index: 10;
+}
+
+.configPanel {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.clothingItem {
+    padding: 1rem;
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--surface-lifted);
+}
+
+.clothingItem:hover {
+    border-color: var(--primary);
+}
+
+.clothingItem.active {
+    border-color: var(--primary);
+    background: rgba(14, 165, 233, 0.05);
+}
+
+.fitScore {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.scoreCircle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.contentFullWidth {
+    width: 100%;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .tryOnView,
+    .content {
+        grid-template-columns: 1fr;
+    }
+}
